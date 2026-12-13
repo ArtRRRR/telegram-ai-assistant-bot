@@ -1,0 +1,18 @@
+[Unit]
+Description=Telegram AI assistant bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bot
+WorkingDirectory=/opt/tg-ai-bot
+EnvironmentFile=/opt/tg-ai-bot/.env
+ExecStart=/opt/tg-ai-bot/.venv/bin/python -m bot.main
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
