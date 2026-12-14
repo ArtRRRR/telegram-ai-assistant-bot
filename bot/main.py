@@ -5,6 +5,7 @@ import logging
 
 from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
+from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.enums import ParseMode
 from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.types import BotCommand, ErrorEvent
@@ -87,6 +88,11 @@ async def main() -> None:
 
     bot = Bot(
         settings.bot_token,
+        session=(
+            AiohttpSession(proxy=settings.telegram_proxy)
+            if settings.telegram_proxy
+            else None
+        ),
         default=DefaultBotProperties(parse_mode=ParseMode.HTML),
     )
     llm = LLMClient(settings)

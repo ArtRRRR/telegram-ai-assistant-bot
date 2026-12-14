@@ -69,6 +69,13 @@ BOT_TOKEN=123456789:AA...
 ADMIN_IDS=123456789
 ```
 
+Если провайдер блокирует Telegram API, добавь прокси своего VPN-клиента:
+
+```env
+TELEGRAM_PROXY=http://127.0.0.1:10809
+# или socks5://127.0.0.1:10808
+```
+
 Запуск:
 
 ```powershell
@@ -95,6 +102,28 @@ LLM_MODEL=deepseek-chat
 
 Подойдёт любой OpenAI-совместимый провайдер (DeepSeek, OpenAI, OpenRouter).
 Если ключа нет — бот сам перейдёт в mock-режим и не упадёт.
+
+Для LLM-запросов через тот же VPN httpx читает переменную окружения:
+
+```powershell
+$env:HTTPS_PROXY = 'http://127.0.0.1:10809'
+```
+
+## Если Telegram API недоступен
+
+`api.telegram.org` может не открываться напрямую (типично для части
+российских провайдеров). Решение — указать прокси VPN-клиента:
+
+```env
+TELEGRAM_PROXY=http://127.0.0.1:10809    # HTTP-прокси
+# TELEGRAM_PROXY=socks5://127.0.0.1:10808  # SOCKS5
+```
+
+Проверить, что прокси видит Telegram, можно так:
+
+```powershell
+curl.exe -x http://127.0.0.1:10809 https://api.telegram.org
+```
 
 ## Кнопки
 

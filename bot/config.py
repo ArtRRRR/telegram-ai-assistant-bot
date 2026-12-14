@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     # template — прототип на кнопках и заготовках, ai — настоящий LLM
     bot_mode: str = "template"
     contact_username: str = "@your_username"
+    # Прокси для Telegram API, если прямой доступ заблокирован.
+    # Примеры: http://127.0.0.1:10809 или socks5://127.0.0.1:10808
+    telegram_proxy: str = ""
 
     # --- Хранилище ---
     database_url: str = "sqlite+aiosqlite:///./data/bot.db"
