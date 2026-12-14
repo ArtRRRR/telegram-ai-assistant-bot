@@ -178,61 +178,78 @@ Dispatcher с подменённым Telegram API.
 
 ## Деплой на VPS (Ubuntu 22.04/24.04)
 
-### 1. Подготовка сервера
+Нужен VPS с Ubuntu и доступом root/sudo. Ниже два пути: Docker
+(рекомендую) и systemd без Docker.
+
+### 0. Проверка доступа к Telegram
+
+На сервере:
+
+```bash
+curl -sS -m 10 -o /dev/null -w '%{http_code}\n' https://api.telegram.org
+```
+
+`200`/`404` — доступ есть. Таймаут — Telegram заблокирован и на VPS:
+подними на сервере прокси/WARP и укажи его в `TELEGRAM_PROXY`.
+
+### 1. Перенос кода с Windows
+
+```powershell
+# из папки, где лежит tg-ai-bot
+tar -czf tg-ai-bot.tar.gz --exclude=.venv --exclude=data --exclude=.env --exclude=__pycache__ tg-ai-bot
+scp .\tg-ai-bot.tar.gz root@IP_СЕРВЕРА:/root/
+```
+
+### 2. Docker (рекомендуется)
 
 ```bash
 ssh root@IP_СЕРВЕРА
-apt update && apt upgrade -y
-apt install -y docker.io docker-compose-v2 git ufw
+curl -fsSL https://get.docker.com | sh
 
-adduser --disabled-password --gecos "" bot
-usermod -aG docker bot
-
-ufw allow OpenSSH
-ufw enable
-```
-
-### 2. Код и настройки
-
-```bash
-su - bot
-git clone <адрес-репозитория> /opt/tg-ai-bot
+mkdir -p /opt
+tar -xzf /root/tg-ai-bot.tar.gz -C /opt
 cd /opt/tg-ai-bot
+
 cp .env.example .env
-nano .env          # BOT_TOKEN, ADMIN_IDS, CONTACT_USERNAME
+nano .env        # BOT_TOKEN, ADMIN_IDS, TELEGRAM_PROXY (если нужен)
 chmod 600 .env
-```
 
-### 3. Запуск
-
-```bash
 docker compose up -d --build
 docker compose logs -f bot
 ```
 
-Поднимаются три контейнера: бот, PostgreSQL, Redis. База и FSM-хранилище
-переживают перезапуск (`restart: unless-stopped`).
+Compose сам поднимает PostgreSQL и Redis и подставляет `DATABASE_URL`
+и `REDIS_URL` — в `.env` их трогать не нужно.
 
-### 4. Обновление
-
-```bash
-cd /opt/tg-ai-bot
-git pull
-docker compose up -d --build
-```
-
-### Вариант без Docker (systemd)
+### 3. Без Docker (systemd + SQLite)
 
 ```bash
-apt install -y python3.13-venv
+apt update && apt install -y python3 python3-venv
+mkdir -p /opt
+tar -xzf /root/tg-ai-bot.tar.gz -C /opt
 cd /opt/tg-ai-bot
-python3.13 -m venv .venv
+
+python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-cp deploy/tg-ai-bot.service /etc/systemd/system/
-systemctl daemon-reload
-systemctl enable --now tg-ai-bot
+
+cp .env.example .env
+nano .env        # BOT_TOKEN, ADMIN_IDS; DATABASE_URL оставь sqlite
+chmod 600 .env
+
+bash deploy/install.sh
 journalctl -u tg-ai-bot -f
 ```
+
+`install.sh` создаст системного пользователя `bot`, поставит unit и запустит
+сервис. Повторный запуск обновляет зависимости и перезапускает бота.
+
+### 4. Важно
+
+- Останови локального бота перед запуском на сервере: два polling-процесса
+  с одним токеном конфликтуют (`409 Conflict`).
+- `.env` не коммитится и должен иметь права `600`.
+- Обновление кода: повтори `scp` + `docker compose up -d --build`
+  (или `bash deploy/install.sh` в venv-варианте).
 
 ## Как это продавать
 

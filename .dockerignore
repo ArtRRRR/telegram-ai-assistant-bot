@@ -1,0 +1,13 @@
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.git
+.gitattributes
+.env
+data
+tests
+scripts
+deploy
+README.md
