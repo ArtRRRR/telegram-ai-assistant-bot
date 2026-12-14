@@ -103,6 +103,9 @@ LLM_MODEL=deepseek-chat
 Подойдёт любой OpenAI-совместимый провайдер (DeepSeek, OpenAI, OpenRouter).
 Если ключа нет — бот сам перейдёт в mock-режим и не упадёт.
 
+Пошаговая инструкция с получением ключа, проверкой и разбором ошибок:
+[docs/AI_SETUP.md](docs/AI_SETUP.md).
+
 Для LLM-запросов через тот же VPN httpx читает переменную окружения:
 
 ```powershell
