@@ -11,3 +11,4 @@ data/
 *.db-journal
 *.sqlite3
 .DS_Store
+*.tar.gz
