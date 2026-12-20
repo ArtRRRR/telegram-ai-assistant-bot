@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="920" viewBox="0 0 1500 920" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1500" height="920" fill="#f8fafc"/>
+  <text x="750" y="45" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">Telegram AI-ассистент — устройство бота</text>
+  <text x="750" y="72" text-anchor="middle" font-size="14" fill="#64748b">Проект №1 · портфолио · aiogram 3 + PostgreSQL + Redis + LLM</text>
+
+  <!-- User -->
+  <rect x="60" y="120" width="190" height="80" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="155" y="152" text-anchor="middle" font-size="16" font-weight="600" fill="#0c4a6e">Пользователь</text>
+  <text x="155" y="176" text-anchor="middle" font-size="14" fill="#0c4a6e">Telegram</text>
+
+  <!-- Admin -->
+  <rect x="60" y="250" width="190" height="80" rx="14" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text x="155" y="282" text-anchor="middle" font-size="16" font-weight="600" fill="#831843">Админ</text>
+  <text x="155" y="305" text-anchor="middle" font-size="12" fill="#831843">/admin · /grant · /ban</text>
+
+  <!-- Bot API -->
+  <rect x="330" y="150" width="230" height="100" rx="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="445" y="184" text-anchor="middle" font-size="16" font-weight="600" fill="#312e81">Telegram Bot API</text>
+  <text x="445" y="208" text-anchor="middle" font-size="13" fill="#312e81">long polling</text>
+  <text x="445" y="230" text-anchor="middle" font-size="12" fill="#312e81">getUpdates / sendMessage</text>
+
+  <!-- VPS container -->
+  <rect x="330" y="300" width="760" height="560" rx="18" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="352" y="328" font-size="14" font-weight="600" fill="#475569">VPS · Docker Compose</text>
+
+  <!-- Bot container -->
+  <rect x="370" y="350" width="420" height="230" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="580" y="378" text-anchor="middle" font-size="16" font-weight="700" fill="#064e3b">bot · aiogram 3</text>
+  <text x="388" y="406" font-size="13" fill="#064e3b">main.py — Dispatcher, long polling</text>
+  <text x="388" y="430" font-size="13" fill="#064e3b">middlewares: DbSession → User → Throttle → Context</text>
+  <text x="388" y="454" font-size="13" fill="#064e3b">routers: admin · subscription · demo · start · chat</text>
+  <text x="388" y="478" font-size="13" fill="#064e3b">services: quota · llm · payments · templates</text>
+  <text x="388" y="502" font-size="13" fill="#064e3b">handlers: chat · subscription · admin · demo · start</text>
+  <text x="388" y="526" font-size="13" fill="#064e3b">db/repo.py — users · usage · messages · payments</text>
+
+  <!-- PostgreSQL -->
+  <rect x="370" y="640" width="210" height="110" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="475" y="670" text-anchor="middle" font-size="15" font-weight="600" fill="#78350f">PostgreSQL</text>
+  <text x="475" y="696" text-anchor="middle" font-size="13" fill="#78350f">users · daily_usage</text>
+  <text x="475" y="720" text-anchor="middle" font-size="13" fill="#78350f">chat_messages · payments</text>
+
+  <!-- Redis -->
+  <rect x="610" y="640" width="210" height="110" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="715" y="670" text-anchor="middle" font-size="15" font-weight="600" fill="#7f1d1d">Redis</text>
+  <text x="715" y="696" text-anchor="middle" font-size="13" fill="#7f1d1d">FSM-состояния</text>
+  <text x="715" y="720" text-anchor="middle" font-size="13" fill="#7f1d1d">aiogram storage</text>
+
+  <!-- Config -->
+  <rect x="370" y="770" width="450" height="70" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="595" y="798" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">Конфигурация: .env → Settings (pydantic)</text>
+  <text x="595" y="820" text-anchor="middle" font-size="12" fill="#334155">BOT_MODE · LLM_* · лимиты · PAYMENTS_MODE</text>
+
+  <!-- LLM -->
+  <rect x="1150" y="360" width="280" height="110" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1290" y="390" text-anchor="middle" font-size="16" font-weight="600" fill="#4c1d95">LLM API</text>
+  <text x="1290" y="414" text-anchor="middle" font-size="13" fill="#4c1d95">Gemini / DeepSeek / OpenRouter</text>
+  <text x="1290" y="438" text-anchor="middle" font-size="13" fill="#4c1d95">OpenAI-compatible</text>
+  <text x="1290" y="460" text-anchor="middle" font-size="12" fill="#4c1d95">HTTPS</text>
+
+  <!-- Telegram Stars -->
+  <rect x="1150" y="540" width="280" height="110" rx="14" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="1290" y="570" text-anchor="middle" font-size="16" font-weight="600" fill="#713f12">Telegram Stars</text>
+  <text x="1290" y="594" text-anchor="middle" font-size="13" fill="#713f12">XTR · счёт</text>
+  <text x="1290" y="618" text-anchor="middle" font-size="13" fill="#713f12">pre_checkout_query</text>
+  <text x="1290" y="642" text-anchor="middle" font-size="13" fill="#713f12">successful_payment</text>
+
+  <!-- Arrows -->
+  <line x1="250" y1="160" x2="330" y2="185" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="262" y="146" font-size="12" fill="#475569">сообщения, кнопки</text>
+
+  <line x1="250" y1="290" x2="330" y2="230" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="250" y="318" font-size="12" fill="#64748b">команды</text>
+
+  <line x1="445" y1="250" x2="585" y2="350" stroke="#475569" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="600" y="320" font-size="12" fill="#475569">updates / ответы</text>
+
+  <line x1="500" y1="580" x2="475" y2="640" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="440" y="618" font-size="12" fill="#475569">SQL</text>
+
+  <line x1="650" y1="580" x2="715" y2="640" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="700" y="618" font-size="12" fill="#475569">FSM</text>
+
+  <line x1="790" y1="400" x2="1150" y2="415" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="960" y="396" font-size="12" fill="#475569">HTTPS</text>
+
+  <line x1="790" y1="530" x2="1150" y2="595" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="960" y="555" font-size="12" fill="#475569">XTR через Bot API</text>
+
+  <line x1="595" y1="770" x2="595" y2="580" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="580" y="758" text-anchor="end" font-size="11" fill="#64748b">конфиг</text>
+
+  <text x="60" y="895" font-size="12" fill="#64748b">Сплошные линии — рабочий поток · пунктир — команды и конфигурация</text>
+</svg>

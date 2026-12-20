@@ -1,8 +1,8 @@
 # AI-ассистент — Telegram-бот
 
 Портфолио-кейс: Telegram-бот с меню, лимитами, подпиской и админкой.
-Сейчас это **рабочий прототип на шаблонных ответах** — AI подключается одной
-переменной в `.env`, код для него уже готов.
+Работает в двух режимах: **AI** (настоящие ответы через Gemini) и
+**template** (прототип на заготовках без внешнего API).
 
 ## Что демонстрирует
 
@@ -23,14 +23,14 @@
 | Настоящие Telegram Stars (код готов, выключен) | ⚙️ `PAYMENTS_MODE=stars` |
 | Админка: статистика, выдача Pro, бан, рассылка | ✅ |
 | Контекст диалога и `/reset` | ✅ (в режиме AI) |
-| Настоящий AI-ответ | ⚙️ `BOT_MODE=ai` + ключ |
+| Настоящий AI-ответ | ✅ Gemini (`gemini-3.5-flash-lite`) |
 
 ## Стек
 
 - Python 3.13, aiogram 3
 - SQLAlchemy 2 async + SQLite (локально) / PostgreSQL (прод)
 - pydantic-settings, Redis (FSM в проде)
-- OpenAI-совместимый клиент (DeepSeek / OpenAI / OpenRouter)
+- OpenAI-совместимый клиент (Gemini / DeepSeek / OpenAI / OpenRouter)
 - Docker, docker compose, systemd
 
 ## Структура
@@ -51,6 +51,9 @@ tg-ai-bot/
 ├── Dockerfile, docker-compose.yml
 └── .env.example
 ```
+
+Архитектура: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
+блок-схема: [docs/architecture.svg](docs/architecture.svg).
 
 ## Быстрый старт (Windows)
 
