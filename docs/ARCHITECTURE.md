@@ -1,6 +1,7 @@
 # Архитектура бота
 
 Визуальная версия: [architecture.svg](architecture.svg).
+Схема кнопок: [BUTTONS.md](BUTTONS.md) · [buttons.svg](buttons.svg).
 
 ## Общая схема
 

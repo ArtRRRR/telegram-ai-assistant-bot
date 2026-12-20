@@ -53,7 +53,8 @@ tg-ai-bot/
 ```
 
 Архитектура: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
-блок-схема: [docs/architecture.svg](docs/architecture.svg).
+блок-схема: [docs/architecture.svg](docs/architecture.svg) ·
+кнопки: [docs/BUTTONS.md](docs/BUTTONS.md) · [docs/buttons.svg](docs/buttons.svg).
 
 ## Быстрый старт (Windows)
 

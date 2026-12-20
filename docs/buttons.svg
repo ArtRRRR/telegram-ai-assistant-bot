@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="800" viewBox="0 0 1500 800" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1500" height="800" fill="#f8fafc"/>
+  <text x="750" y="45" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">Кнопки бота — схема переходов</text>
+  <text x="750" y="72" text-anchor="middle" font-size="14" fill="#64748b">Проект №1 · inline-кнопки · подписи на стрелках — callback_data</text>
+
+  <!-- Menu -->
+  <rect x="470" y="110" width="560" height="190" rx="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="750" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81">Главное меню (/start, /menu)</text>
+  <text x="750" y="170" text-anchor="middle" font-size="13" fill="#312e81">Кнопки (demo_menu):</text>
+  <text x="750" y="196" text-anchor="middle" font-size="13" fill="#312e81">Что умеет — demo:abilities</text>
+  <text x="750" y="220" text-anchor="middle" font-size="13" fill="#312e81">Примеры — demo:examples</text>
+  <text x="750" y="244" text-anchor="middle" font-size="13" fill="#312e81">Pro-подписка — sub:show</text>
+  <text x="750" y="268" text-anchor="middle" font-size="13" fill="#312e81">Связаться — demo:contact</text>
+  <text x="750" y="292" text-anchor="middle" font-size="13" fill="#312e81">Сбросить контекст — reset</text>
+
+  <!-- Demo screens -->
+  <rect x="40" y="390" width="250" height="90" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="165" y="420" text-anchor="middle" font-size="15" font-weight="600" fill="#064e3b">Экран «Что умеет»</text>
+  <text x="165" y="446" text-anchor="middle" font-size="12" fill="#064e3b">demo_menu</text>
+  <text x="165" y="464" text-anchor="middle" font-size="12" fill="#064e3b">(edit_message_text)</text>
+
+  <rect x="310" y="390" width="250" height="90" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="435" y="420" text-anchor="middle" font-size="15" font-weight="600" fill="#064e3b">Экран «Примеры»</text>
+  <text x="435" y="446" text-anchor="middle" font-size="12" fill="#064e3b">demo_menu</text>
+  <text x="435" y="464" text-anchor="middle" font-size="12" fill="#064e3b">(edit_message_text)</text>
+
+  <rect x="580" y="390" width="250" height="90" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="705" y="420" text-anchor="middle" font-size="15" font-weight="600" fill="#064e3b">Экран «Связаться»</text>
+  <text x="705" y="446" text-anchor="middle" font-size="12" fill="#064e3b">demo_menu</text>
+  <text x="705" y="464" text-anchor="middle" font-size="12" fill="#064e3b">(edit_message_text)</text>
+
+  <!-- Pro -->
+  <rect x="950" y="360" width="320" height="150" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1110" y="390" text-anchor="middle" font-size="16" font-weight="700" fill="#4c1d95">Экран Pro</text>
+  <text x="1110" y="414" text-anchor="middle" font-size="13" fill="#4c1d95">/subscribe, sub:show</text>
+  <text x="1110" y="442" text-anchor="middle" font-size="13" fill="#4c1d95">Купить Pro — sub:buy</text>
+  <text x="1110" y="468" text-anchor="middle" font-size="13" fill="#4c1d95">В меню — demo:menu</text>
+  <text x="1110" y="494" text-anchor="middle" font-size="12" fill="#4c1d95">(edit_message_text)</text>
+
+  <!-- Payment decision -->
+  <rect x="950" y="560" width="320" height="170" rx="14" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="1110" y="588" text-anchor="middle" font-size="15" font-weight="700" fill="#713f12">sub:buy — оплата</text>
+  <text x="970" y="614" font-size="12" fill="#713f12">PAYMENTS_MODE=demo:</text>
+  <text x="990" y="634" font-size="12" fill="#713f12">Pro на DEMO_PRO_DAYS дней</text>
+  <text x="990" y="654" font-size="12" fill="#713f12">сообщение «шаблон, плату не беру»</text>
+  <text x="970" y="680" font-size="12" fill="#713f12">PAYMENTS_MODE=stars:</text>
+  <text x="990" y="700" font-size="12" fill="#713f12">sendInvoice XTR → pre_checkout</text>
+  <text x="990" y="720" font-size="12" fill="#713f12">→ successful_payment → Pro</text>
+
+  <!-- Reset -->
+  <rect x="40" y="560" width="250" height="100" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="165" y="590" text-anchor="middle" font-size="15" font-weight="600" fill="#7f1d1d">Сброс контекста</text>
+  <text x="165" y="614" text-anchor="middle" font-size="12" fill="#7f1d1d">reset: chat_messages</text>
+  <text x="165" y="634" text-anchor="middle" font-size="12" fill="#7f1d1d">очищены, callback.answer</text>
+  <text x="165" y="652" text-anchor="middle" font-size="12" fill="#7f1d1d">экран не меняется</text>
+
+  <!-- Text -->
+  <rect x="310" y="560" width="600" height="170" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="610" y="588" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">Текстовое сообщение (не команда)</text>
+  <text x="330" y="614" font-size="12" fill="#334155">try_consume() → лимит исчерпан?</text>
+  <text x="350" y="634" font-size="12" fill="#334155">да → «Лимит на сегодня исчерпан»</text>
+  <text x="330" y="658" font-size="12" fill="#334155">BOT_MODE=template → шаблонный ответ + demo_menu</text>
+  <text x="330" y="682" font-size="12" fill="#334155">BOT_MODE=ai → LLM + контекст → ответ</text>
+  <text x="330" y="706" font-size="12" fill="#334155">«цена / подписка / тариф» → экран Pro</text>
+
+  <!-- Arrows from menu -->
+  <line x1="540" y1="300" x2="165" y2="390" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="300" y="342" font-size="12" fill="#475569">demo:abilities</text>
+
+  <line x1="620" y1="300" x2="435" y2="390" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="480" y="350" font-size="12" fill="#475569">demo:examples</text>
+
+  <line x1="700" y1="300" x2="705" y2="390" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="716" y="350" font-size="12" fill="#475569">demo:contact</text>
+
+  <line x1="900" y1="300" x2="1050" y2="360" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="930" y="326" font-size="12" fill="#475569">sub:show</text>
+
+  <!-- Back to menu -->
+  <line x1="950" y1="420" x2="1000" y2="300" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="1010" y="372" font-size="12" fill="#64748b">demo:menu</text>
+
+  <!-- Pro to payment -->
+  <line x1="1110" y1="510" x2="1110" y2="560" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1122" y="540" font-size="12" fill="#475569">sub:buy</text>
+
+  <text x="40" y="760" font-size="12" fill="#64748b">На всех demo-экранах — одна и та же клавиатура demo_menu. Сброс контекста не меняет экран, только очищает историю.</text>
+</svg>
